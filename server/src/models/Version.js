@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 
 const findingSchema = new mongoose.Schema(
-  { ruleId: String, ruleTitle: String, errorType: String, severity: String, detail: String, evidence: String },
+  { ruleId: String, ruleTitle: String, errorType: String, severity: String, detail: String, evidence: String, location: String },
   { _id: false },
 );
 

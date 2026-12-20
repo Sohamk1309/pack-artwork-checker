@@ -6,16 +6,19 @@
 export function correctReading(p) {
   return {
     product_name: p.name,
+    product_name_panel: 'front',
+    ingredients_panel: 'back',
+    claims_panel: 'front',
     variant: p.variant,
     net_quantity_mentions: [
       { text: p.netQuantity, panel: 'front', font_size_px: 18 },
       { text: `Net Qty: ${p.netQuantity}`, panel: 'back', font_size_px: 12 },
     ],
-    mrp: { present: true, text: `MRP Rs ${p.mrp}.00`, value: p.mrp, font_size_px: 15 },
+    mrp: { present: true, text: `MRP Rs ${p.mrp}.00`, value: p.mrp, font_size_px: 15, panel: 'back' },
     tax_inclusive: { present: true, text: '(Inclusive of all taxes)', next_to_mrp: true },
-    batch: { present: true, label: 'Batch No.', value: 'PGB2611A' },
+    batch: { present: true, label: 'Batch No.', value: 'PGB2611A', panel: 'back' },
     mfg_date: { present: true, label: 'Mfg. Date', text: '11/2026' },
-    expiry: { present: true, label: 'Use before', text: '10/2028' },
+    expiry: { present: true, label: 'Use before', text: '10/2028', panel: 'back' },
     manufacturer: {
       present: true,
       name: 'Sunline Cosmetics Pvt. Ltd.',

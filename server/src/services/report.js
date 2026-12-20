@@ -10,7 +10,7 @@ export const CSV_HEADER = 'artwork,error_type,detail';
 export function toCsvRows(artwork, findings) {
   const errors = findings.filter((f) => f.severity === 'error');
   if (errors.length === 0) return [{ artwork, error_type: 'NONE', detail: 'No problems found against the rule sheet and product master.' }];
-  return errors.map((f) => ({ artwork, error_type: f.errorType, detail: `[Rule ${f.ruleId}] ${f.detail}` }));
+  return errors.map((f) => ({ artwork, error_type: f.errorType, detail: `[Rule ${f.ruleId}]${f.location ? ` ${f.location}:` : ''} ${f.detail}` }));
 }
 
 export function rowsToCsv(rows) {

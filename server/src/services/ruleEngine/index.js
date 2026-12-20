@@ -8,6 +8,7 @@ import { checkMandatory } from './checks/mandatory.js';
 import { checkIngredients, checkHeadings } from './checks/ingredients.js';
 import { checkLegibility } from './checks/legibility.js';
 import { checkClaims } from './checks/claims.js';
+import { locate } from './locate.js';
 
 // Order here = order findings appear in the report (roughly the order of rules.md).
 const CHECKS = [checkIdentity, checkNetQuantity, checkPrice, checkMandatory, checkIngredients, checkHeadings, checkLegibility, checkClaims];
@@ -31,6 +32,9 @@ export async function runChecks({ extraction, product, judgeClaims = null }) {
   for (const check of CHECKS) {
     findings.push(...(await check(ctx)));
   }
+
+  // Add WHERE on the pack each problem is (see locate.js).
+  for (const f of findings) f.location = locate(f, extraction);
 
   const errors = findings.filter((f) => f.severity === 'error').length;
   const warnings = findings.length - errors;

@@ -195,6 +195,45 @@ describe('cases beyond the provided artworks', () => {
   });
 });
 
+describe('where on the pack (brief: "exactly what\'s wrong and where")', () => {
+  async function findingsFor(code) {
+    const a = ARTWORKS[code];
+    const product = byCode[a.product];
+    const r = correctReading(product);
+    a.edit(r);
+    return (await check(r, product)).findings.filter((f) => f.severity === 'error');
+  }
+
+  test('A02 wrong MRP is located in the back panel price block', async () => {
+    assert.equal((await findingsFor('A02'))[0].location, 'Back panel, price block');
+  });
+  test('A04 banned claims are located in the front panel claims', async () => {
+    for (const f of await findingsFor('A04')) assert.equal(f.location, 'Front panel, claims');
+  });
+  test('A03 missing net quantity says it is on neither panel', async () => {
+    assert.equal((await findingsFor('A03'))[0].location, 'Not printed on either panel');
+  });
+  test('A07 typos are located in the product name, ingredients and heading', async () => {
+    const locs = (await findingsFor('A07')).map((f) => f.location).sort();
+    assert.deepEqual(locs, ['Back panel, "DIRECTONS" heading', 'Back panel, ingredients list', 'Front panel, product name']);
+  });
+  test('A09 wrong unit is on both panels', async () => {
+    assert.equal((await findingsFor('A09'))[0].location, 'Front and back panels, net quantity');
+  });
+  test('the CSV detail includes the location', async () => {
+    const rows = toCsvRows('A02', await findingsFor('A02'));
+    assert.match(rows[0].detail, /^\[Rule 1\.3\] Back panel, price block: MRP printed/);
+  });
+  test('without panel information the part of the label is still named', async () => {
+    const p = byCode.P2;
+    const r = correctReading(p);
+    delete r.mrp.panel;
+    r.mrp.value = 499;
+    const res = await check(r, p);
+    assert.equal(res.findings[0].location, 'Price block');
+  });
+});
+
 describe('helpers', () => {
   test('edit distance', () => {
     assert.equal(editDistance('Niacinamde', 'Niacinamide'), 1);
