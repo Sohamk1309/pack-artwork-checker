@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { useAuth } from '../auth.jsx';
+import { RegMark } from '../components/Layout.jsx';
 
 // Demo team (created by `npm run seed`). Emails only: the password is shared through the challenge portal.
 const DEMO = [
-  ['Designer', 'designer@packcheck.test', 'uploads artwork'],
-  ['Design lead', 'designlead@packcheck.test', 'step 1'],
-  ['Design lead 2', 'designlead2@packcheck.test', 'step 1 (approves a lead’s own upload)'],
-  ['Brand manager', 'brand@packcheck.test', 'step 2'],
-  ['Regulatory', 'regulatory@packcheck.test', 'step 3'],
-  ['Quality', 'quality@packcheck.test', 'step 4'],
-  ['Print vendor', 'vendor@packcheck.test', 'step 5'],
+  ['Designer', 'designer@packcheck.test', 'Uploads artwork'],
+  ['Design lead', 'designlead@packcheck.test', 'Signs off step 1'],
+  ['Second design lead', 'designlead2@packcheck.test', 'Signs off step 1 when the first lead uploaded'],
+  ['Brand manager', 'brand@packcheck.test', 'Signs off step 2'],
+  ['Regulatory', 'regulatory@packcheck.test', 'Signs off step 3'],
+  ['Quality', 'quality@packcheck.test', 'Signs off step 4'],
+  ['Print vendor', 'vendor@packcheck.test', 'Signs off step 5'],
 ];
 
 export default function Login() {
@@ -33,27 +34,33 @@ export default function Login() {
   }
 
   return (
-    <div className="login-wrap">
-      <div className="login-card">
-        <div className="brand big"><span className="brand-mark">✓</span> Pack Artwork Checker</div>
-        <p className="muted">Check pack artwork against labelling rules, then take it through five approvals before print.</p>
+    <div className="login">
+      <div className="login-sheet">
+        <div className="brand large"><RegMark size={28} /> Pack Artwork Checker</div>
+        <p className="lede">Every pack label is checked against the rule sheet, then signed off by design, brand, regulatory, quality and the print vendor before it goes to print.</p>
 
         <form onSubmit={submit} className="stack">
           <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required /></label>
           <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /></label>
           {error && <div className="alert red">{error}</div>}
-          <button className="btn primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+          <button className="btn primary wide" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         </form>
-
-        <div className="demo">
-          <div className="demo-title">Demo team: pick a role to fill in the email</div>
-          {DEMO.map(([role, mail, what]) => (
-            <button key={mail} type="button" className={`demo-row ${email === mail ? 'active' : ''}`} onClick={() => setEmail(mail)}>
-              <strong>{role}</strong><span>{what}</span>
-            </button>
-          ))}
-        </div>
       </div>
+
+      <aside className="login-team">
+        <h2>Demo team</h2>
+        <p className="muted">Choose a person to fill in their email. Everyone uses the password from the reviewer notes.</p>
+        <ul>
+          {DEMO.map(([role, mail, what]) => (
+            <li key={mail}>
+              <button type="button" className={email === mail ? 'on' : ''} onClick={() => setEmail(mail)}>
+                <span className="team-role">{role}</span>
+                <span className="team-what">{what}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </div>
   );
 }

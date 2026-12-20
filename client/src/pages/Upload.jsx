@@ -17,7 +17,7 @@ export default function Upload() {
 
   useEffect(() => { api.products().then((r) => setProducts(r.products)).catch(() => {}); }, []);
 
-  if (!canUpload(user)) return <div className="alert amber">Only designers and design leads can upload artwork.</div>;
+  if (!canUpload(user)) return <div className="alert amber">Only designers and design leads upload artwork. Reviewers sign it off from the artwork page.</div>;
 
   async function submit(e) {
     e.preventDefault();
@@ -40,16 +40,16 @@ export default function Upload() {
 
   return (
     <>
-      <div className="page-head"><div><h1>Upload artwork</h1><p className="muted">The automated check runs as soon as it's uploaded (about 5–20 seconds). Then it goes to the design lead.</p></div></div>
-      <form className="card stack narrow" onSubmit={submit}>
+      <div className="page-head"><div><h1>Upload artwork</h1><p className="lede">The check runs as soon as the file arrives and takes a few seconds. The artwork then goes to the design lead for sign-off.</p></div></div>
+      <form className="sheet stack narrow" onSubmit={submit}>
         <FileDrop file={file} onFile={setFile} />
         <label>
           Product
           <select value={productCode} onChange={(e) => setProductCode(e.target.value)}>
             <option value="">Detect from the artwork</option>
-            {products.map((p) => <option key={p.code} value={p.code}>{p.name} · {p.netQuantity} · Rs {p.mrp}</option>)}
+            {products.map((p) => <option key={p.code} value={p.code}>{p.name}, {p.netQuantity}, Rs {p.mrp}</option>)}
           </select>
-          <span className="hint">Picking the product is safest. "Detect" matches the product name printed on the pack.</span>
+          <span className="hint">Choosing the product is the safest option. Detection matches the product name printed on the pack.</span>
         </label>
         <label>Title <span className="muted">(optional)</span><input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Rosemary Hair Growth Oil – 200 ml label" /></label>
         <label>Note for reviewers <span className="muted">(optional)</span><textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What is this artwork?" /></label>

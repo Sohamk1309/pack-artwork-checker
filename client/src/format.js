@@ -27,8 +27,8 @@ export const STATUS = {
 
 export const VERSION_STATUS = {
   in_review: { label: 'In review', tone: 'amber' },
-  rejected: { label: 'Rejected', tone: 'red' },
-  approved: { label: 'Ready to print', tone: 'green' },
+  rejected: { label: 'Sent back', tone: 'red' },
+  approved: { label: 'Approved for print', tone: 'green' },
   superseded: { label: 'Superseded', tone: 'grey' },
 };
 
@@ -37,14 +37,14 @@ export const ACTIONS = {
   ARTWORK_CREATED: 'Artwork created',
   VERSION_UPLOADED: 'Version uploaded',
   VERSION_SUPERSEDED: 'Version superseded',
-  CHECK_COMPLETED: 'Automated check completed',
-  CHECK_FAILED: 'Automated check could not run',
+  CHECK_COMPLETED: 'Check finished',
+  CHECK_FAILED: 'Check didn’t run',
   CHECK_RERUN_REQUESTED: 'Check re-run requested',
-  STEP_APPROVED: 'Approved',
-  VERSION_REJECTED: 'Rejected',
-  READY_TO_PRINT: 'Ready to print',
+  STEP_APPROVED: 'Signed off',
+  VERSION_REJECTED: 'Sent back to design',
+  READY_TO_PRINT: 'Approved for print',
   READY_VERSION_REPLACED: 'Previous print version retired',
-  DECISION_BLOCKED: 'Action blocked',
+  DECISION_BLOCKED: 'Refused',
 };
 
 export const BLOCK_REASONS = {

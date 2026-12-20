@@ -1,8 +1,14 @@
-// The automated check for one version: errors first, then warnings, each with its rule number.
-// Also shows what the AI read off the label, so a reviewer can see WHY a finding was raised.
+// What the automated check found on one version: where on the pack, what's wrong, and which rule.
+// Also shows what the AI read off the label, so a reviewer can see why a finding was raised.
 import { Fragment, useState } from 'react';
 import { api, downloadReport } from '../api.js';
 import { Pill } from './Layout.jsx';
+
+/** "MRP_TEXT_TOO_SMALL" -> "MRP text too small" */
+export function humanType(t) {
+  const s = t.replace(/_/g, ' ').toLowerCase().replace(/\bmrp\b/g, 'MRP');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
 
 export default function CheckPanel({ artwork, version, onRechecked }) {
   const c = version.check;
@@ -22,78 +28,68 @@ export default function CheckPanel({ artwork, version, onRechecked }) {
   }
 
   return (
-    <div className="card">
-      <div className="section-head">
-        <h2>Automated check</h2>
-        {c.status === 'done' && (c.result === 'PASS' ? <Pill tone="green">No issues found</Pill> : <Pill tone="red">{errors.length} issue{errors.length === 1 ? '' : 's'}</Pill>)}
+    <section className="sheet">
+      <div className="sheet-head">
+        <h2>Check results</h2>
+        {c.status === 'done' && (errors.length ? <Pill tone="red">{errors.length} to fix</Pill> : <Pill tone="green">No issues</Pill>)}
       </div>
 
-      {c.status === 'pending' && <div className="checking"><span className="spinner" /> Reading the artwork and checking it against the rules…</div>}
+      {c.status === 'pending' && <div className="checking"><span className="spinner" aria-hidden="true" />Reading the label and checking it against the rule sheet. This takes a few seconds.</div>}
 
       {c.status === 'failed' && (
         <div className="alert amber">
-          The check couldn't run: {c.error}
-          <div><button className="btn small" onClick={recheck} disabled={busy}>{busy ? 'Running…' : 'Re-run check'}</button></div>
+          <p>The check didn't run: {c.error}</p>
+          <button className="btn small" onClick={recheck} disabled={busy}>{busy ? 'Running…' : 'Run the check again'}</button>
         </div>
       )}
 
       {c.status === 'done' && (
         <>
-          {errors.length === 0 && <p className="muted">Every rule in the rule sheet passed against the product master. Reviewers still decide.</p>}
-          <ul className="findings">
-            {errors.map((f, i) => <Finding key={`e${i}`} f={f} />)}
-            {warnings.map((f, i) => <Finding key={`w${i}`} f={f} />)}
-          </ul>
+          {errors.length === 0 && <p className="muted">Everything on the rule sheet is present and matches the product master. Reviewers still make the decision.</p>}
+          {(errors.length > 0 || warnings.length > 0) && (
+            <ol className="marks">
+              {[...errors, ...warnings].map((f, i) => (
+                <li key={i} className={`mark ${f.severity}`}>
+                  <div className="mark-where">{f.location ?? 'On the pack'}</div>
+                  <div className="mark-what">{humanType(f.errorType)}{f.severity === 'warning' && <span className="advisory">Advisory</span>}</div>
+                  <p className="mark-detail">{f.detail}</p>
+                  <div className="mark-rule">Rule {f.ruleId}: {f.ruleTitle}</div>
+                </li>
+              ))}
+            </ol>
+          )}
           <div className="row gap">
-            <button className="btn ghost small" onClick={download}>Download report (CSV)</button>
-            <button className="btn ghost small" onClick={recheck} disabled={busy}>{busy ? 'Re-checking…' : 'Re-run check'}</button>
+            <button className="btn quiet small" onClick={download}>Download report (CSV)</button>
+            <button className="btn quiet small" onClick={recheck} disabled={busy}>{busy ? 'Checking again…' : 'Check again'}</button>
           </div>
           {c.extraction && (
-            <details className="extraction">
-              <summary>What the AI read off the label ({c.model})</summary>
+            <details className="readout">
+              <summary>What the AI read off the label</summary>
               <Extraction x={c.extraction} />
+              <p className="muted small">Read by {c.model}. The rules above are applied by our own code, not by the AI.</p>
             </details>
           )}
         </>
       )}
       {error && <div className="alert red">{error}</div>}
-    </div>
-  );
-}
-
-/** "MRP_TEXT_TOO_SMALL" -> "MRP text too small" */
-function humanType(t) {
-  const s = t.replace(/_/g, ' ').toLowerCase().replace(/\bmrp\b/g, 'MRP');
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
-
-function Finding({ f }) {
-  return (
-    <li className={`finding ${f.severity}`}>
-      <span className="rule" title={f.ruleTitle}>Rule {f.ruleId}</span>
-      <div>
-        <div className="finding-type">{humanType(f.errorType)}{f.severity === 'warning' && <span className="muted"> · for review</span>}</div>
-        <div>{f.detail}</div>
-        <div className="muted small">{f.ruleTitle}</div>
-      </div>
-    </li>
+    </section>
   );
 }
 
 function Extraction({ x }) {
   const rows = [
     ['Product name', x.productName],
-    ['Net quantity', x.netQuantityMentions?.map((m) => `${m.text} (${m.panel})`).join(', ') || 'not printed'],
-    ['MRP', x.mrp?.present ? x.mrp.text : 'not printed'],
-    ['Inclusive of taxes', x.taxInclusive?.present ? 'yes' : 'no'],
-    ['Batch No.', x.batch?.present ? x.batch.value : 'not printed'],
-    ['Mfg. date', x.mfgDate?.present ? x.mfgDate.text : 'not printed'],
-    ['Expiry', x.expiry?.present ? `${x.expiry.label ?? ''} ${x.expiry.text ?? ''}` : 'not printed'],
-    ['Manufacturer', x.manufacturer?.present ? x.manufacturer.text : 'not printed'],
-    ['Licence no.', x.licenceNumber?.present ? x.licenceNumber.value : 'not printed'],
-    ['Customer care', [x.customerCare?.email, x.customerCare?.phone].filter(Boolean).join(' · ') || 'not printed'],
+    ['Net quantity', x.netQuantityMentions?.map((m) => `${m.text} (${m.panel})`).join(', ') || 'Not printed'],
+    ['MRP', x.mrp?.present ? x.mrp.text : 'Not printed'],
+    ['Inclusive of taxes', x.taxInclusive?.present ? 'Yes' : 'No'],
+    ['Batch No.', x.batch?.present ? x.batch.value : 'Not printed'],
+    ['Mfg. date', x.mfgDate?.present ? x.mfgDate.text : 'Not printed'],
+    ['Expiry', x.expiry?.present ? `${x.expiry.label ?? ''} ${x.expiry.text ?? ''}` : 'Not printed'],
+    ['Manufacturer', x.manufacturer?.present ? x.manufacturer.text : 'Not printed'],
+    ['Licence no.', x.licenceNumber?.present ? x.licenceNumber.value : 'Not printed'],
+    ['Customer care', [x.customerCare?.email, x.customerCare?.phone].filter(Boolean).join(', ') || 'Not printed'],
     ['Ingredients', x.ingredients?.join(', ')],
-    ['Claims', x.claims?.join(' · ')],
+    ['Claims', x.claims?.join('; ')],
     ['Headings', x.sectionHeadings?.join(', ')],
   ];
   return <dl className="meta compact">{rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v || '–'}</dd></Fragment>)}</dl>;

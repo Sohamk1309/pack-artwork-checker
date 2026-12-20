@@ -27,9 +27,9 @@ export default function FileDrop({ file, onFile }) {
     >
       <input ref={input} type="file" accept={OK_TYPES.join(',')} hidden onChange={(e) => take(e.target.files[0])} />
       {file ? (
-        <><strong>{file.name}</strong><span className="muted">{(file.size / 1024).toFixed(0)} KB · click to choose a different file</span></>
+        <><strong>{file.name}</strong><span className="muted">{(file.size / 1024).toFixed(0)} KB. Click to choose a different file.</span></>
       ) : (
-        <><strong>Drop the artwork image here</strong><span className="muted">or click to choose · PNG, JPEG or WebP, up to 10 MB</span></>
+        <><strong>Drop the artwork here, or click to choose a file</strong><span className="muted">PNG, JPEG or WebP, up to 10 MB</span></>
       )}
       {error && <span className="error-text">{error}</span>}
     </div>

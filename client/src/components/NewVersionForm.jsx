@@ -33,20 +33,20 @@ export default function NewVersionForm({ artwork, current, onUploaded }) {
   }
 
   if (!open) {
-    return <button className="btn ghost" onClick={() => setOpen(true)}>Upload a new version (v{current.number + 1})</button>;
+    return <button className="btn quiet" onClick={() => setOpen(true)}>Upload v{current.number + 1}</button>;
   }
 
   return (
-    <form className={`card stack ${rejected ? 'highlight' : ''}`} onSubmit={submit}>
+    <form className={`sheet stack ${rejected ? 'needs-you' : ''}`} onSubmit={submit}>
       <h2>Upload v{current.number + 1}</h2>
-      {rejected && <p className="small">v{current.number} was rejected. Fix the comments above and upload the revised file; approvals restart at step 1.</p>}
-      {!rejected && current.workflow.status === 'in_review' && <p className="small muted">This replaces v{current.number} in review. Approvals restart at step 1.</p>}
+      {rejected && <p>v{current.number} was sent back. Address the notes in the sign-off above, then upload the revised file. Sign-off restarts at step 1.</p>}
+      {!rejected && current.workflow.status === 'in_review' && <p className="muted">This replaces v{current.number} in review, and sign-off restarts at step 1.</p>}
       <FileDrop file={file} onFile={setFile} />
       <label>What changed<textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. MRP corrected to Rs 449" /></label>
       {error && <div className="alert red">{error}</div>}
       <div className="row gap">
         <button className="btn primary" disabled={busy}>{busy ? 'Uploading…' : `Upload v${current.number + 1}`}</button>
-        {!rejected && <button type="button" className="btn ghost" onClick={() => setOpen(false)}>Cancel</button>}
+        {!rejected && <button type="button" className="btn quiet" onClick={() => setOpen(false)}>Cancel</button>}
       </div>
     </form>
   );
