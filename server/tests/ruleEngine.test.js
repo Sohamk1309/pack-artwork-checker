@@ -157,6 +157,31 @@ describe('cases beyond the provided artworks', () => {
     assert.deepEqual(errorTypes(await check(r, p)), []);
   });
 
+  // Regression from the e2e run: A02_v2 (normal-size MRP) was read as "smaller" at 91% of the ingredient size.
+  test('MRP at 91% of ingredient size, model says "smaller": warning only, not a failure', async () => {
+    const r = correctReading(p);
+    r.mrp.font_size_px = 11;
+    r.ingredients_font_size_px = 12;
+    r.size_comparison.mrp_vs_ingredients = 'smaller';
+    const res = await check(r, p);
+    assert.equal(res.summary.result, 'PASS');
+    assert.ok(res.findings.some((f) => f.errorType === 'MRP_TEXT_MAYBE_SMALL' && f.severity === 'warning'));
+  });
+
+  test('MRP clearly smaller (40%) is an error even if the model calls it "similar"', async () => {
+    const r = correctReading(p);
+    r.mrp.font_size_px = 5;
+    r.size_comparison.mrp_vs_ingredients = 'similar';
+    assert.deepEqual(errorTypes(await check(r, p)), ['MRP_TEXT_TOO_SMALL']);
+  });
+
+  test('no size measured but the model says "smaller": still an error', async () => {
+    const r = correctReading(p);
+    r.mrp.font_size_px = null;
+    r.size_comparison.mrp_vs_ingredients = 'smaller';
+    assert.deepEqual(errorTypes(await check(r, p)), ['MRP_TEXT_TOO_SMALL']);
+  });
+
   test('company name with no address is still caught', async () => {
     const r = correctReading(p);
     r.manufacturer = { present: true, text: 'Sunline Cosmetics Pvt. Ltd.' };
