@@ -86,7 +86,7 @@ export async function artworkList({ status, mine, user } = {}) {
       title: a.title,
       status: a.status,
       product: a.product ? { code: a.product.code, name: a.product.name } : null,
-      currentVersion: v ? { number: v.number, check: { status: v.check.status, result: v.check.result, errors: v.check.errors }, workflowStatus: v.workflow.status } : null,
+      currentVersion: v ? { number: v.number, check: { status: v.check.status, result: v.check.result, errors: v.check.errors }, workflowStatus: v.workflow.status, step: v.workflow.currentStep + 1 } : null,
       readyVersion: a.readyVersion ? a.readyVersion.number : null,
       waitingOn: w,
       updatedAt: a.updatedAt,
