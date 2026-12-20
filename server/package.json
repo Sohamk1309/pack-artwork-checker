@@ -14,7 +14,8 @@
     "tamper-demo": "node scripts/tamperDemo.js",
     "e2e": "node scripts/e2eFlow.js",
     "models": "node scripts/listModels.js",
-    "ping-gemini": "node scripts/pingGemini.js"
+    "ping-gemini": "node scripts/pingGemini.js",
+    "show-check": "node scripts/showCheck.js"
   },
   "engines": {
     "node": ">=20"
