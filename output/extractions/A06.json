@@ -1,7 +1,7 @@
 {
   "artwork": "A06",
   "model": "gemini-3.5-flash-lite",
-  "readAt": "2026-12-20T16:51:02.644Z",
+  "readAt": "2026-12-20T18:38:54.480Z",
   "raw": {
     "product_name": "Matte Sunscreen SPF 50",
     "net_quantity_mentions": [
@@ -19,35 +19,42 @@
     "mrp": {
       "present": true,
       "font_size_px": 10,
+      "panel": "back",
       "text": "MRP Rs 499.00",
       "value": 499
     },
     "tax_inclusive": {
       "present": true,
       "next_to_mrp": true,
+      "panel": "back",
       "text": "Inclusive of all taxes"
     },
     "batch": {
       "present": false,
       "label": null,
+      "panel": null,
       "value": null
     },
     "mfg_date": {
       "present": true,
       "label": "Mfg. Date",
+      "panel": "back",
       "text": "11/2026"
     },
     "expiry": {
       "present": false,
       "label": null,
+      "panel": null,
       "text": null
     },
     "manufacturer": {
       "present": true,
-      "name": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra and other details if necessary, but strictly copying the text field format given below usually requires full address string here or separate. Let's use full address string as per schema instructions: full manufacturer address as printed including PIN code"
+      "panel": "back",
+      "text": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra"
     },
     "licence_number": {
       "present": true,
+      "panel": "back",
       "value": "MH/COS/2024/1187"
     },
     "section_headings": [
@@ -57,13 +64,13 @@
     ],
     "ingredients": [
       "Aqua",
-      " Ethylhexyl Methoxycinnamate",
-      " Zinc Oxide",
-      " Titanium Dioxide",
-      " Glycerin",
-      " Silica",
-      " Niacinamide",
-      " Phenoxyethanol."
+      "Ethylhexyl Methoxycinnamate",
+      "Zinc Oxide",
+      "Titanium Dioxide",
+      "Glycerin",
+      "Silica",
+      "Niacinamide",
+      "Phenoxyethanol"
     ],
     "claims": [
       "SPF 50 PA++++",
@@ -72,26 +79,31 @@
     ],
     "directions": {
       "present": true,
+      "panel": "back",
       "text": "Apply 2-3 drops on clean skin or scalp. Use daily. For external use only."
     },
     "cautions": {
       "present": true,
+      "panel": "back",
       "text": "Do a patch test before use. Avoid contact with eyes. Keep out of reach of children. Store in a cool, dry place."
     },
     "size_comparison": {
       "mrp_vs_ingredients": "smaller",
-      "net_quantity_vs_ingredients": "larger"
+      "net_quantity_vs_ingredients": "smaller"
     },
+    "claims_panel": "front",
     "customer_care": {
       "email": "care@example.com",
+      "panel": "back",
       "phone": "1800-000-0000"
     },
     "ingredients_font_size_px": 10,
-    "marketed_by": "Marketed by: Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
+    "ingredients_panel": "back",
+    "marketed_by": "Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
     "other_text": [
-      "PILGRIM",
-      "PA++++, broad spectrum"
+      "PILGRIM"
     ],
+    "product_name_panel": "front",
     "variant": "PA++++, broad spectrum"
   }
 }

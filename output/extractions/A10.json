@@ -1,17 +1,17 @@
 {
   "artwork": "A10",
   "model": "gemini-3.5-flash-lite",
-  "readAt": "2026-12-20T16:51:39.040Z",
+  "readAt": "2026-12-20T18:39:29.129Z",
   "raw": {
     "product_name": "Korean Rice Face Wash",
     "net_quantity_mentions": [
       {
         "text": "100 ml",
         "panel": "front",
-        "font_size_px": 14
+        "font_size_px": 17
       },
       {
-        "text": "Net Qty: 100 ml",
+        "text": "100 ml",
         "panel": "back",
         "font_size_px": 10
       }
@@ -19,36 +19,42 @@
     "mrp": {
       "present": true,
       "font_size_px": 10,
+      "panel": "back",
       "text": "MRP Rs 349.00",
       "value": 349
     },
     "tax_inclusive": {
       "present": true,
       "next_to_mrp": true,
-      "text": "(Inclusive of all taxes)"
+      "panel": "back",
+      "text": "Inclusive of all taxes"
     },
     "batch": {
       "present": true,
-      "label": "Batch No.:",
+      "label": "Batch No.",
+      "panel": "back",
       "value": "PGB2611A"
     },
     "mfg_date": {
       "present": true,
-      "label": "Mfg. Date:",
+      "label": "Mfg. Date",
+      "panel": "back",
       "text": "11/2026"
     },
     "expiry": {
       "present": true,
-      "label": "Use before:",
+      "label": "Use before",
+      "panel": "back",
       "text": "10/2028"
     },
     "manufacturer": {
       "present": false,
-      "address": null,
-      "name": null
+      "panel": null,
+      "text": null
     },
     "licence_number": {
       "present": false,
+      "panel": null,
       "value": null
     },
     "section_headings": [
@@ -71,25 +77,31 @@
     ],
     "directions": {
       "present": true,
+      "panel": "back",
       "text": "Apply 2-3 drops on clean skin or scalp. Use daily. For external use only."
     },
     "cautions": {
       "present": true,
+      "panel": "back",
       "text": "Do a patch test before use. Avoid contact with eyes. Keep out of reach of children. Store in a cool, dry place."
     },
     "size_comparison": {
       "mrp_vs_ingredients": "similar",
-      "net_quantity_vs_ingredients": "similar"
+      "net_quantity_vs_ingredients": "larger"
     },
+    "claims_panel": "front",
     "customer_care": {
       "email": null,
+      "panel": null,
       "phone": null
     },
     "ingredients_font_size_px": 10,
+    "ingredients_panel": "back",
     "marketed_by": "Marketed by: Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
     "other_text": [
       "PILGRIM"
     ],
+    "product_name_panel": "front",
     "variant": "with Rice Water"
   }
 }

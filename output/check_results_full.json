@@ -14,7 +14,7 @@
     "product": "P2",
     "summary": {
       "errors": 1,
-      "warnings": 0,
+      "warnings": 1,
       "result": "FAIL"
     },
     "findings": [
@@ -24,7 +24,17 @@
         "errorType": "MRP_MISMATCH",
         "severity": "error",
         "detail": "MRP printed as Rs 499 but the master says Rs 449.",
-        "evidence": "MRP Rs 499.00"
+        "evidence": "MRP Rs 499.00",
+        "location": "Back panel, price block"
+      },
+      {
+        "ruleId": "2.1",
+        "ruleTitle": "MRP and net quantity at least as large as the ingredient list text",
+        "errorType": "MRP_TEXT_MAYBE_SMALL",
+        "severity": "warning",
+        "detail": "MRP may be slightly smaller than the ingredient list (about 91% of the ingredient text size). Check the print proof.",
+        "evidence": "MRP Rs 499.00",
+        "location": "Back panel, price block"
       }
     ]
   },
@@ -53,7 +63,8 @@
         "errorType": "MISSING_NET_QUANTITY",
         "severity": "error",
         "detail": "No net quantity is printed on the front or back panel. Expected \"30 ml\".",
-        "evidence": null
+        "evidence": null,
+        "location": "Not printed on either panel"
       }
     ]
   },
@@ -72,7 +83,8 @@
         "errorType": "MEDICAL_CLAIM",
         "severity": "error",
         "detail": "\"Cures hair fall in 2 weeks\" uses a medical/therapeutic word (cures), which is never allowed.",
-        "evidence": "Cures hair fall in 2 weeks"
+        "evidence": "Cures hair fall in 2 weeks",
+        "location": "Front panel, claims"
       },
       {
         "ruleId": "3.3",
@@ -80,7 +92,8 @@
         "errorType": "ABSOLUTE_CLAIM",
         "severity": "error",
         "detail": "\"100% guaranteed results\" uses an absolute/guarantee word (100%, guaranteed), which is never allowed.",
-        "evidence": "100% guaranteed results"
+        "evidence": "100% guaranteed results",
+        "location": "Front panel, claims"
       }
     ]
   },
@@ -89,7 +102,7 @@
     "product": "P8",
     "summary": {
       "errors": 1,
-      "warnings": 0,
+      "warnings": 1,
       "result": "FAIL"
     },
     "findings": [
@@ -99,7 +112,17 @@
         "errorType": "INGREDIENT_MISSING",
         "severity": "error",
         "detail": "Ingredient \"Ascorbyl Glucoside\" (position 3 in the master) is missing from the list.",
-        "evidence": null
+        "evidence": null,
+        "location": null
+      },
+      {
+        "ruleId": "2.1",
+        "ruleTitle": "MRP and net quantity at least as large as the ingredient list text",
+        "errorType": "MRP_TEXT_MAYBE_SMALL",
+        "severity": "warning",
+        "detail": "MRP may be slightly smaller than the ingredient list (about 90% of the ingredient text size). Check the print proof.",
+        "evidence": "MRP Rs 499.00",
+        "location": "Back panel, price block"
       }
     ]
   },
@@ -118,7 +141,8 @@
         "errorType": "MISSING_BATCH_NUMBER",
         "severity": "error",
         "detail": "No batch number (\"Batch No.\") is printed.",
-        "evidence": null
+        "evidence": null,
+        "location": "Not printed on either panel"
       },
       {
         "ruleId": "1.7",
@@ -126,7 +150,8 @@
         "errorType": "MISSING_EXPIRY",
         "severity": "error",
         "detail": "No expiry or \"Use before\" date is printed.",
-        "evidence": null
+        "evidence": null,
+        "location": "Not printed on either panel"
       }
     ]
   },
@@ -145,7 +170,8 @@
         "errorType": "SPELLING_ERROR",
         "severity": "error",
         "detail": "Product name misspelled: \"Niacinamde\" should be \"Niacinamide\" (expected \"10% Niacinamide Face Serum\").",
-        "evidence": "10% Niacinamde Face Serum"
+        "evidence": "10% Niacinamde Face Serum",
+        "location": "Front panel, product name"
       },
       {
         "ruleId": "2.2",
@@ -153,7 +179,8 @@
         "errorType": "SPELLING_ERROR",
         "severity": "error",
         "detail": "Ingredient misspelled: \"Niacinamde\" should be \"Niacinamide\".",
-        "evidence": "Niacinamde"
+        "evidence": "Niacinamde",
+        "location": "Back panel, ingredients list"
       },
       {
         "ruleId": "2.2",
@@ -161,7 +188,8 @@
         "errorType": "SPELLING_ERROR",
         "severity": "error",
         "detail": "Section heading misspelled: \"DIRECTONS\" should be \"DIRECTIONS\".",
-        "evidence": "DIRECTONS"
+        "evidence": "DIRECTONS",
+        "location": "Back panel, \"DIRECTONS\" heading"
       }
     ]
   },
@@ -190,7 +218,8 @@
         "errorType": "NET_QUANTITY_WRONG_UNIT",
         "severity": "error",
         "detail": "Net quantity printed as \"200 g\" but this product is a liquid (ml / l); master says \"200 ml\".",
-        "evidence": "200 g"
+        "evidence": "200 g",
+        "location": "Front and back panels, net quantity"
       }
     ]
   },
@@ -209,7 +238,8 @@
         "errorType": "MISSING_MANUFACTURER_DETAILS",
         "severity": "error",
         "detail": "Manufacturer name and address are not printed. Only a \"Marketed by\" address is printed, which does not replace the manufacturer.",
-        "evidence": null
+        "evidence": null,
+        "location": "Not printed on either panel"
       },
       {
         "ruleId": "1.9",
@@ -217,7 +247,8 @@
         "errorType": "MISSING_LICENCE_NUMBER",
         "severity": "error",
         "detail": "No manufacturing licence number (Mfg. Lic. No.) is printed.",
-        "evidence": null
+        "evidence": null,
+        "location": "Not printed on either panel"
       },
       {
         "ruleId": "1.10",
@@ -225,7 +256,8 @@
         "errorType": "MISSING_CUSTOMER_CARE",
         "severity": "error",
         "detail": "No customer care email or phone number is printed.",
-        "evidence": null
+        "evidence": null,
+        "location": "Not printed on either panel"
       }
     ]
   },
@@ -244,15 +276,17 @@
         "errorType": "MISSING_TAX_INCLUSIVE_TEXT",
         "severity": "error",
         "detail": "\"Inclusive of all taxes\" is not printed next to the MRP.",
-        "evidence": null
+        "evidence": null,
+        "location": "Back panel, next to the MRP"
       },
       {
         "ruleId": "2.1",
         "ruleTitle": "MRP and net quantity at least as large as the ingredient list text",
         "errorType": "MRP_TEXT_TOO_SMALL",
         "severity": "error",
-        "detail": "MRP \"MRP Rs 649.00\" is printed smaller than the ingredient list (about 40% of the ingredient text size).",
-        "evidence": "MRP Rs 649.00"
+        "detail": "MRP \"MRP Rs 649.00\" is printed smaller than the ingredient list (about 50% of the ingredient text size).",
+        "evidence": "MRP Rs 649.00",
+        "location": "Back panel, price block"
       }
     ]
   },
@@ -261,9 +295,19 @@
     "product": "P8",
     "summary": {
       "errors": 0,
-      "warnings": 0,
+      "warnings": 1,
       "result": "PASS"
     },
-    "findings": []
+    "findings": [
+      {
+        "ruleId": "2.1",
+        "ruleTitle": "MRP and net quantity at least as large as the ingredient list text",
+        "errorType": "MRP_TEXT_MAYBE_SMALL",
+        "severity": "warning",
+        "detail": "MRP may be slightly smaller than the ingredient list (about 90% of the ingredient text size). Check the print proof.",
+        "evidence": "MRP Rs 499.00",
+        "location": "Back panel, price block"
+      }
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 {
   "artwork": "A09",
   "model": "gemini-3.5-flash-lite",
-  "readAt": "2026-12-20T16:51:31.688Z",
+  "readAt": "2026-12-20T18:39:19.569Z",
   "raw": {
     "product_name": "Rosemary Hair Growth Oil",
     "net_quantity_mentions": [
@@ -11,7 +11,7 @@
         "font_size_px": 14
       },
       {
-        "text": "Net Qty: 200 g",
+        "text": "200 g",
         "panel": "back",
         "font_size_px": 10
       }
@@ -19,35 +19,42 @@
     "mrp": {
       "present": true,
       "font_size_px": 10,
+      "panel": "back",
       "text": "MRP Rs 449.00",
       "value": 449
     },
     "tax_inclusive": {
       "present": true,
       "next_to_mrp": true,
-      "text": "(Inclusive of all taxes)"
+      "panel": "back",
+      "text": "Inclusive of all taxes"
     },
     "batch": {
       "present": true,
-      "label": "Batch No.:",
+      "label": "Batch No.",
+      "panel": "back",
       "value": "PGB2611A"
     },
     "mfg_date": {
       "present": true,
-      "label": "Mfg. Date:",
+      "label": "Mfg. Date",
+      "panel": "back",
       "text": "11/2026"
     },
     "expiry": {
       "present": true,
-      "label": "Use before:",
+      "label": "Use before",
+      "panel": "back",
       "text": "10/2028"
     },
     "manufacturer": {
       "present": true,
-      "name": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra"
+      "panel": "back",
+      "text": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra"
     },
     "licence_number": {
       "present": true,
+      "panel": "back",
       "value": "MH/COS/2024/1187"
     },
     "section_headings": [
@@ -69,25 +76,31 @@
     ],
     "directions": {
       "present": true,
+      "panel": "back",
       "text": "Apply 2-3 drops on clean skin or scalp. Use daily. For external use only."
     },
     "cautions": {
       "present": true,
+      "panel": "back",
       "text": "Do a patch test before use. Avoid contact with eyes. Keep out of reach of children. Store in a cool, dry place."
     },
     "size_comparison": {
-      "mrp_vs_ingredients": "similar",
-      "net_quantity_vs_ingredients": "larger"
+      "mrp_vs_ingredients": "smaller",
+      "net_quantity_vs_ingredients": "similar"
     },
+    "claims_panel": "front",
     "customer_care": {
       "email": "care@example.com",
-      "phone": "1800-000-0000"
+      "panel": "back",
+      "phone": "1800-000-0000 (Mon-Sat, 10am-6pm)"
     },
     "ingredients_font_size_px": 10,
-    "marketed_by": "Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
+    "ingredients_panel": "back",
+    "marketed_by": "Marketed by: Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
     "other_text": [
-      "PILGRIM"
+      "P I L G R I M"
     ],
+    "product_name_panel": "front",
     "variant": "with Biotin & Castor Oil"
   }
 }

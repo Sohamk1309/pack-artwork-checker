@@ -1,53 +1,60 @@
 {
   "artwork": "A08",
   "model": "gemini-3.5-flash-lite",
-  "readAt": "2026-12-20T16:51:21.872Z",
+  "readAt": "2026-12-20T18:39:12.208Z",
   "raw": {
     "product_name": "Hyaluronic Moisturiser",
     "net_quantity_mentions": [
       {
         "text": "50 g",
         "panel": "front",
-        "font_size_px": 18
+        "font_size_px": 17
       },
       {
         "text": "50 g",
         "panel": "back",
-        "font_size_px": 11
+        "font_size_px": 10
       }
     ],
     "mrp": {
       "present": true,
-      "font_size_px": 11,
+      "font_size_px": 10,
+      "panel": "back",
       "text": "MRP Rs 449.00",
       "value": 449
     },
     "tax_inclusive": {
       "present": true,
       "next_to_mrp": true,
+      "panel": "back",
       "text": "(Inclusive of all taxes)"
     },
     "batch": {
       "present": true,
       "label": "Batch No.:",
+      "panel": "back",
       "value": "PGB2611A"
     },
     "mfg_date": {
       "present": true,
       "label": "Mfg. Date:",
+      "panel": "back",
       "text": "11/2026"
     },
     "expiry": {
       "present": true,
       "label": "Use before:",
+      "panel": "back",
       "text": "10/2028"
     },
     "manufacturer": {
       "present": true,
-      "name": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra"
+      "panel": "back",
+      "text": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra"
     },
     "licence_number": {
       "present": true,
+      "panel": "back",
       "value": "MH/COS/2024/1187"
     },
     "section_headings": [
@@ -71,26 +78,31 @@
     ],
     "directions": {
       "present": true,
+      "panel": "back",
       "text": "Apply 2-3 drops on clean skin or scalp. Use daily. For external use only."
     },
     "cautions": {
       "present": true,
+      "panel": "back",
       "text": "Do a patch test before use. Avoid contact with eyes. Keep out of reach of children. Store in a cool, dry place."
     },
     "size_comparison": {
-      "mrp_vs_ingredients": "similar",
+      "mrp_vs_ingredients": "smaller",
       "net_quantity_vs_ingredients": "larger"
     },
+    "claims_panel": "front",
     "customer_care": {
       "email": "care@example.com",
+      "panel": "back",
       "phone": "1800-000-0000"
     },
-    "ingredients_font_size_px": 11,
+    "ingredients_font_size_px": 10,
+    "ingredients_panel": "back",
     "marketed_by": "Marketed by: Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
     "other_text": [
-      "PILGRIM",
-      "72-hour hydration"
+      "PILGRIM"
     ],
-    "variant": null
+    "product_name_panel": "front",
+    "variant": "72-hour hydration"
   }
 }
