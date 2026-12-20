@@ -86,8 +86,7 @@ export const extractionSchema = {
       type: 'OBJECT',
       properties: {
         present: bool('Is a "Manufactured by" block printed? A "Marketed by" block does NOT count.'),
-        name: str('Manufacturer company name'),
-        address: str('Full manufacturer address as printed, including PIN code'),
+        text: str('The whole "Manufactured by" block copied exactly as printed (company name and full address). Copy only the printed text, nothing else.'),
       },
       required: ['present'],
     },

@@ -14,6 +14,26 @@ export function parseRupees(text) {
   return m ? Number(m[1]) : null;
 }
 
+/**
+ * The manufacturer block as one string. We ask the model for the whole block verbatim; older readings
+ * (and some models) split it into name/address, or put everything in "name". Join whatever we got,
+ * and cut off any commentary the model added after the printed text.
+ */
+export function manufacturerBlock(m) {
+  const man = obj(m);
+  const parts = [man.text, man.name, man.address].map(strOrNull).filter(Boolean);
+  let text = parts.length ? [...new Set(parts)].join(', ') : null;
+  if (text) text = trimCommentary(text);
+  return { present: Boolean(man.present) && Boolean(text), text };
+}
+
+/** Lite models sometimes keep "thinking out loud" inside a field. Keep only the printed part. */
+export function trimCommentary(text) {
+  const cut = text.search(/\s(and its details|and other details|please note|wait,|let me|let's|as per schema|this text block)/i);
+  const kept = cut > 0 ? text.slice(0, cut) : text;
+  return kept.replace(/[\s,.;:]+$/, '').slice(0, 300);
+}
+
 export function normalizeExtraction(raw) {
   const r = obj(raw);
   const mrp = obj(r.mrp);
@@ -55,11 +75,7 @@ export function normalizeExtraction(raw) {
       label: strOrNull(obj(r.expiry).label),
       text: strOrNull(obj(r.expiry).text),
     },
-    manufacturer: {
-      present: Boolean(obj(r.manufacturer).present),
-      name: strOrNull(obj(r.manufacturer).name),
-      address: strOrNull(obj(r.manufacturer).address),
-    },
+    manufacturer: manufacturerBlock(r.manufacturer),
     marketedBy: strOrNull(r.marketed_by),
     licenceNumber: {
       present: Boolean(obj(r.licence_number).present),

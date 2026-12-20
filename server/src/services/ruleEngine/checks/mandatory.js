@@ -19,6 +19,11 @@ export function parseMonthYear(text) {
 
 const PIN = /\b\d{6}\b/; // Indian PIN codes are 6 digits
 
+/** A company name alone ("Sunline Cosmetics Pvt. Ltd.") has no address: an address has a number or several comma-separated parts. */
+export function looksLikeAddress(text) {
+  return /\d/.test(text) || String(text).split(',').filter((p) => p.trim()).length >= 3;
+}
+
 export function checkMandatory({ x }) {
   const out = [];
 
@@ -53,14 +58,16 @@ export function checkMandatory({ x }) {
     }
   }
 
-  // 1.8 Manufacturer name and full address with PIN
-  if (!x.manufacturer.present || (!x.manufacturer.name && !x.manufacturer.address)) {
+  // 1.8 Manufacturer name and full address with PIN.
+  // We check one verbatim block rather than trusting the AI to split name and address (it doesn't do that consistently).
+  const man = x.manufacturer;
+  if (!man.present || !man.text) {
     const note = x.marketedBy ? ' Only a "Marketed by" address is printed, which does not replace the manufacturer.' : '';
     out.push(finding('1.8', 'MISSING_MANUFACTURER_DETAILS', `Manufacturer name and address are not printed.${note}`));
-  } else if (!x.manufacturer.address) {
-    out.push(finding('1.8', 'MISSING_MANUFACTURER_ADDRESS', `Manufacturer "${x.manufacturer.name}" is named but no address is printed.`));
-  } else if (!PIN.test(x.manufacturer.address)) {
-    out.push(finding('1.8', 'MANUFACTURER_PIN_MISSING', `Manufacturer address has no 6-digit PIN code: "${x.manufacturer.address}".`, { evidence: x.manufacturer.address }));
+  } else if (!looksLikeAddress(man.text)) {
+    out.push(finding('1.8', 'MISSING_MANUFACTURER_ADDRESS', `Manufacturer "${man.text}" is named but no address is printed.`, { evidence: man.text }));
+  } else if (!PIN.test(man.text)) {
+    out.push(finding('1.8', 'MANUFACTURER_PIN_MISSING', `Manufacturer address has no 6-digit PIN code: "${man.text}".`, { evidence: man.text }));
   }
 
   // 1.9 Licence number

@@ -19,4 +19,5 @@ Strict rules:
 5. Record EVERY net quantity mention, front and back, with its panel.
 6. Estimate font sizes as the pixel height of capital letters. Be careful with very small text:
    if the MRP is printed much smaller than the ingredient list, say so in size_comparison.
-7. Section headings go in section_headings exactly as printed (keep the original letter case).`;
+7. Section headings go in section_headings exactly as printed (keep the original letter case).
+8. Every field holds ONLY text copied from the pack. Never add notes, explanations or comments inside a field.`;

@@ -135,6 +135,34 @@ describe('cases beyond the provided artworks', () => {
     assert.deepEqual(errorTypes(res), ['MISSING_BATCH_NUMBER', 'UNKNOWN_PRODUCT']);
   });
 
+  // Regression tests from the first real Gemini run (20 Dec): the model put the whole manufacturer block
+  // in "name" with no "address" on 6 of 13 artworks, and on two it kept talking inside the field.
+  test('manufacturer block read as one "name" field is not a missing address', async () => {
+    const r = correctReading(p);
+    r.manufacturer = { present: true, name: 'Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra' };
+    assert.deepEqual(errorTypes(await check(r, p)), []);
+  });
+
+  test('AI commentary inside the manufacturer field is cut off', async () => {
+    const r = correctReading(p);
+    r.manufacturer = { present: true, name: 'Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra and other details if necessary, but strictly copying the text field format given below usually requires full address string here or separate. Let\'s use full address string as per schema instructions' };
+    const res = await check(r, p);
+    assert.deepEqual(errorTypes(res), []);
+    assert.equal(normalizeExtraction(r).manufacturer.text, 'Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra');
+  });
+
+  test('new schema shape (one verbatim block) works', async () => {
+    const r = correctReading(p);
+    r.manufacturer = { present: true, text: 'Manufactured by: Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra' };
+    assert.deepEqual(errorTypes(await check(r, p)), []);
+  });
+
+  test('company name with no address is still caught', async () => {
+    const r = correctReading(p);
+    r.manufacturer = { present: true, text: 'Sunline Cosmetics Pvt. Ltd.' };
+    assert.deepEqual(errorTypes(await check(r, p)), ['MISSING_MANUFACTURER_ADDRESS']);
+  });
+
   test('an incomplete AI response does not crash the engine', async () => {
     const res = await check({ product_name: 'Red Vine Face Serum' }, p);
     assert.equal(res.summary.result, 'FAIL');
