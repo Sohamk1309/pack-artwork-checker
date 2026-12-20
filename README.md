@@ -21,7 +21,7 @@ npm install
 npm test                     # unit tests: rule engine, workflow, audit chain (no keys needed)
 npm run batch                # checks data/artworks -> output/check_results.csv
 npm run seed                 # loads products + the 7-person demo team into MongoDB
-npm run dev                  # API on http://localhost:5000
+npm run dev                  # API on http://localhost:5050
 npm run e2e                  # (second terminal) full review scenario against the running API
 npm run verify-audit         # recompute the audit hash chain
 ```

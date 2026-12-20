@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT } from '../src/config/env.js';
 
-const API = (process.env.API_URL || 'http://localhost:5000').replace(/\/$/, '');
+const API = (process.env.API_URL || `http://localhost:${process.env.PORT || 5050}`).replace(/\/$/, '');
 const PASSWORD = process.env.SEED_PASSWORD;
 if (!PASSWORD) { console.error('Set SEED_PASSWORD (same one used for npm run seed)'); process.exit(1); }
 
@@ -36,7 +36,10 @@ async function call(token, method, url, body) {
 
 async function login(email) {
   const r = await call(null, 'POST', '/api/auth/login', { email, password: PASSWORD });
-  if (!r.token) throw new Error(`Login failed for ${email}: ${r.error}`);
+  if (!r.token) {
+    const hint = r.status === 403 && !r.error ? ' (something else is answering on this port, e.g. macOS AirPlay on 5000; is "npm run dev" running?)' : '';
+    throw new Error(`Login failed for ${email}: HTTP ${r.status} ${r.error ?? String(r.raw ?? '').slice(0, 120)}${hint}`);
+  }
   return r.token;
 }
 
@@ -56,6 +59,15 @@ async function waitForCheck(token, artworkId, versionNumber) {
     await sleep(2000);
   }
   throw new Error('Check did not finish in 2 minutes');
+}
+
+// Is our API up at all?
+try {
+  const h = await fetch(`${API}/api/health`).then((x) => x.json());
+  if (h.db !== 'up') throw new Error(`API is up but the database is ${h.db}`);
+} catch (err) {
+  console.error(`Can't reach the API at ${API}/api/health (${err.message}). Start it with "npm run dev" in another terminal.`);
+  process.exit(1);
 }
 
 const t = {};

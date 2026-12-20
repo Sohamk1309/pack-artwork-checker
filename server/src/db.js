@@ -5,7 +5,9 @@ import { env } from './config/env.js';
 export async function connectDb(uri = env.mongoUri) {
   if (!uri) throw new Error('MONGODB_URI is not set');
   mongoose.set('strictQuery', true);
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
+  // Always use our own database, even if the URI has no name in it. Without this, MongoDB silently
+  // uses "test", which can be shared with other projects on the same cluster (this happened to us).
+  await mongoose.connect(uri, { dbName: env.mongoDb, serverSelectionTimeoutMS: 10000 });
   console.log(`MongoDB connected (${mongoose.connection.name})`);
   return mongoose.connection;
 }
