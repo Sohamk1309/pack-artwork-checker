@@ -20,6 +20,7 @@ import { toCsvRows, rowsToCsv } from '../src/services/report.js';
 
 const args = process.argv.slice(2);
 const fresh = args.includes('--fresh');
+const PAUSE_MS = 4000;
 const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 
 const ARTWORK_DIR = path.join(REPO_ROOT, 'data', 'artworks');
@@ -41,21 +42,32 @@ async function main() {
 
   const csvRows = [];
   const fullReport = [];
+  const failed = [];
+  const todo = files.filter((f) => !only || parseFilename(f).code === only);
 
-  for (const file of files) {
+  for (const [i, file] of todo.entries()) {
     const { code, name } = parseFilename(file);
-    if (only && code !== only) continue;
 
     const cacheFile = path.join(CACHE_DIR, `${code}.json`);
     let raw;
     if (!fresh && fs.existsSync(cacheFile)) {
       raw = JSON.parse(fs.readFileSync(cacheFile, 'utf8')).raw;
     } else {
-      process.stdout.write(`Reading ${file} with Gemini… `);
-      const res = await extractArtwork(fs.readFileSync(path.join(ARTWORK_DIR, file)), 'image/png');
-      raw = res.raw;
-      fs.writeFileSync(cacheFile, JSON.stringify({ artwork: code, model: res.model, readAt: new Date().toISOString(), raw }, null, 2));
-      console.log('done');
+      console.log(`[${i + 1}/${todo.length}] Reading ${file} with Gemini…`);
+      const started = Date.now();
+      try {
+        const res = await extractArtwork(fs.readFileSync(path.join(ARTWORK_DIR, file)), 'image/png');
+        raw = res.raw;
+        fs.writeFileSync(cacheFile, JSON.stringify({ artwork: code, model: res.model, readAt: new Date().toISOString(), raw }, null, 2));
+        console.log(`        read in ${((Date.now() - started) / 1000).toFixed(1)}s with ${res.model}`);
+        // Free-tier keys allow only a handful of requests per minute; a short pause avoids 429s.
+        if (i < todo.length - 1) await new Promise((r) => setTimeout(r, PAUSE_MS));
+      } catch (err) {
+        // Keep going: one bad image shouldn't stop the other twelve. Rerunning retries only the failures.
+        console.log(`        FAILED after ${((Date.now() - started) / 1000).toFixed(1)}s: ${String(err.message).slice(0, 160)}`);
+        failed.push(code);
+        continue;
+      }
     }
     const extraction = normalizeExtraction(raw);
 
@@ -68,6 +80,13 @@ async function main() {
 
     // The required CSV covers the 12 numbered artworks (A01–A12); A02_v2 goes in the full report only.
     if (/^A\d+$/.test(code)) csvRows.push(...toCsvRows(code, findings));
+  }
+
+  if (failed.length) {
+    console.log(`\n${failed.length} artwork(s) could not be read: ${failed.join(', ')}. The AI service may be busy.`);
+    console.log('Run "npm run batch" again: artworks already read are cached and skipped. check_results.csv was NOT written yet.');
+    process.exitCode = 1;
+    return;
   }
 
   if (!only) {

@@ -13,7 +13,8 @@
     "verify-audit": "node scripts/verifyAudit.js",
     "tamper-demo": "node scripts/tamperDemo.js",
     "e2e": "node scripts/e2eFlow.js",
-    "models": "node scripts/listModels.js"
+    "models": "node scripts/listModels.js",
+    "ping-gemini": "node scripts/pingGemini.js"
   },
   "engines": {
     "node": ">=20"
