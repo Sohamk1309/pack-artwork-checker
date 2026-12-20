@@ -1,0 +1,93 @@
+{
+  "artwork": "A02",
+  "model": "gemini-3.5-flash-lite",
+  "readAt": "2026-12-20T16:50:22.346Z",
+  "raw": {
+    "product_name": "Rosemary Hair Growth Oil",
+    "net_quantity_mentions": [
+      {
+        "text": "200 ml",
+        "panel": "front",
+        "font_size_px": 14
+      },
+      {
+        "text": "Net Qty: 200 ml",
+        "panel": "back",
+        "font_size_px": 11
+      }
+    ],
+    "mrp": {
+      "present": true,
+      "font_size_px": 11,
+      "text": "MRP Rs 499.00",
+      "value": 499
+    },
+    "tax_inclusive": {
+      "present": true,
+      "next_to_mrp": true,
+      "text": "(Inclusive of all taxes)"
+    },
+    "batch": {
+      "present": true,
+      "label": "Batch No.:",
+      "value": "PGB2611A"
+    },
+    "mfg_date": {
+      "present": true,
+      "label": "Mfg. Date:",
+      "text": "11/2026"
+    },
+    "expiry": {
+      "present": true,
+      "label": "Use before:",
+      "text": "10/2028"
+    },
+    "manufacturer": {
+      "present": true,
+      "name": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra"
+    },
+    "licence_number": {
+      "present": true,
+      "value": "MH/COS/2024/1187"
+    },
+    "section_headings": [
+      "DIRECTIONS",
+      "INGREDIENTS",
+      "CAUTION"
+    ],
+    "ingredients": [
+      "Ricinus Communis (Castor) Seed Oil",
+      "Rosmarinus Officinalis (Rosemary) Leaf Oil",
+      "Cocos Nucifera Oil",
+      "Biotin",
+      "Tocopherol."
+    ],
+    "claims": [
+      "Nourishes the scalp",
+      "Reduces hair breakage",
+      "Non-greasy formula"
+    ],
+    "directions": {
+      "present": true,
+      "text": "Apply 2-3 drops on clean skin or scalp. Use daily. For external use only."
+    },
+    "cautions": {
+      "present": true,
+      "text": "Do a patch test before use. Avoid contact with eyes. Keep out of reach of children. Store in a cool, dry place."
+    },
+    "size_comparison": {
+      "mrp_vs_ingredients": "similar",
+      "net_quantity_vs_ingredients": "larger"
+    },
+    "customer_care": {
+      "email": "care@example.com",
+      "phone": "1800-000-0000"
+    },
+    "ingredients_font_size_px": 11,
+    "marketed_by": "Marketed by: Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
+    "other_text": [
+      "PILGRIM"
+    ],
+    "variant": "with Biotin & Castor Oil"
+  }
+}

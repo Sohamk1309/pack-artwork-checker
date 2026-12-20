@@ -1,0 +1,95 @@
+{
+  "artwork": "A10",
+  "model": "gemini-3.5-flash-lite",
+  "readAt": "2026-12-20T16:51:39.040Z",
+  "raw": {
+    "product_name": "Korean Rice Face Wash",
+    "net_quantity_mentions": [
+      {
+        "text": "100 ml",
+        "panel": "front",
+        "font_size_px": 14
+      },
+      {
+        "text": "Net Qty: 100 ml",
+        "panel": "back",
+        "font_size_px": 10
+      }
+    ],
+    "mrp": {
+      "present": true,
+      "font_size_px": 10,
+      "text": "MRP Rs 349.00",
+      "value": 349
+    },
+    "tax_inclusive": {
+      "present": true,
+      "next_to_mrp": true,
+      "text": "(Inclusive of all taxes)"
+    },
+    "batch": {
+      "present": true,
+      "label": "Batch No.:",
+      "value": "PGB2611A"
+    },
+    "mfg_date": {
+      "present": true,
+      "label": "Mfg. Date:",
+      "text": "11/2026"
+    },
+    "expiry": {
+      "present": true,
+      "label": "Use before:",
+      "text": "10/2028"
+    },
+    "manufacturer": {
+      "present": false,
+      "address": null,
+      "name": null
+    },
+    "licence_number": {
+      "present": false,
+      "value": null
+    },
+    "section_headings": [
+      "DIRECTIONS",
+      "INGREDIENTS",
+      "CAUTION"
+    ],
+    "ingredients": [
+      "Aqua",
+      "Sodium Cocoyl Glycinate",
+      "Oryza Sativa (Rice) Extract",
+      "Glycerin",
+      "Cocamidopropyl Betaine",
+      "Sodium Benzoate."
+    ],
+    "claims": [
+      "Gentle daily cleanser",
+      "Soap free",
+      "Leaves skin soft"
+    ],
+    "directions": {
+      "present": true,
+      "text": "Apply 2-3 drops on clean skin or scalp. Use daily. For external use only."
+    },
+    "cautions": {
+      "present": true,
+      "text": "Do a patch test before use. Avoid contact with eyes. Keep out of reach of children. Store in a cool, dry place."
+    },
+    "size_comparison": {
+      "mrp_vs_ingredients": "similar",
+      "net_quantity_vs_ingredients": "similar"
+    },
+    "customer_care": {
+      "email": null,
+      "phone": null
+    },
+    "ingredients_font_size_px": 10,
+    "marketed_by": "Marketed by: Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
+    "other_text": [
+      "PILGRIM"
+    ],
+    "variant": "with Rice Water"
+  }
+}

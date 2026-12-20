@@ -1,0 +1,97 @@
+{
+  "artwork": "A06",
+  "model": "gemini-3.5-flash-lite",
+  "readAt": "2026-12-20T16:51:02.644Z",
+  "raw": {
+    "product_name": "Matte Sunscreen SPF 50",
+    "net_quantity_mentions": [
+      {
+        "text": "50 g",
+        "panel": "front",
+        "font_size_px": 14
+      },
+      {
+        "text": "50 g",
+        "panel": "back",
+        "font_size_px": 10
+      }
+    ],
+    "mrp": {
+      "present": true,
+      "font_size_px": 10,
+      "text": "MRP Rs 499.00",
+      "value": 499
+    },
+    "tax_inclusive": {
+      "present": true,
+      "next_to_mrp": true,
+      "text": "Inclusive of all taxes"
+    },
+    "batch": {
+      "present": false,
+      "label": null,
+      "value": null
+    },
+    "mfg_date": {
+      "present": true,
+      "label": "Mfg. Date",
+      "text": "11/2026"
+    },
+    "expiry": {
+      "present": false,
+      "label": null,
+      "text": null
+    },
+    "manufacturer": {
+      "present": true,
+      "name": "Sunline Cosmetics Pvt. Ltd., Plot 14, MIDC Phase 2, Taloja, Raigad 410208, Maharashtra and other details if necessary, but strictly copying the text field format given below usually requires full address string here or separate. Let's use full address string as per schema instructions: full manufacturer address as printed including PIN code"
+    },
+    "licence_number": {
+      "present": true,
+      "value": "MH/COS/2024/1187"
+    },
+    "section_headings": [
+      "DIRECTIONS",
+      "INGREDIENTS",
+      "CAUTION"
+    ],
+    "ingredients": [
+      "Aqua",
+      " Ethylhexyl Methoxycinnamate",
+      " Zinc Oxide",
+      " Titanium Dioxide",
+      " Glycerin",
+      " Silica",
+      " Niacinamide",
+      " Phenoxyethanol."
+    ],
+    "claims": [
+      "SPF 50 PA++++",
+      "No white cast",
+      "Matte finish"
+    ],
+    "directions": {
+      "present": true,
+      "text": "Apply 2-3 drops on clean skin or scalp. Use daily. For external use only."
+    },
+    "cautions": {
+      "present": true,
+      "text": "Do a patch test before use. Avoid contact with eyes. Keep out of reach of children. Store in a cool, dry place."
+    },
+    "size_comparison": {
+      "mrp_vs_ingredients": "smaller",
+      "net_quantity_vs_ingredients": "larger"
+    },
+    "customer_care": {
+      "email": "care@example.com",
+      "phone": "1800-000-0000"
+    },
+    "ingredients_font_size_px": 10,
+    "marketed_by": "Marketed by: Pilgrim (mock), 5th Floor, Sample Business Park, Andheri East, Mumbai 400069",
+    "other_text": [
+      "PILGRIM",
+      "PA++++, broad spectrum"
+    ],
+    "variant": "PA++++, broad spectrum"
+  }
+}

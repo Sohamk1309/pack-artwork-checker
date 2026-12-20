@@ -1,0 +1,20 @@
+artwork,error_type,detail
+A01,NONE,No problems found against the rule sheet and product master.
+A02,MRP_MISMATCH,[Rule 1.3] MRP printed as Rs 499 but the master says Rs 449.
+A03,MISSING_NET_QUANTITY,"[Rule 1.2] No net quantity is printed on the front or back panel. Expected ""30 ml""."
+A04,MEDICAL_CLAIM,"[Rule 3.2] ""Cures hair fall in 2 weeks"" uses a medical/therapeutic word (cures), which is never allowed."
+A04,ABSOLUTE_CLAIM,"[Rule 3.3] ""100% guaranteed results"" uses an absolute/guarantee word (100%, guaranteed), which is never allowed."
+A05,INGREDIENT_MISSING,"[Rule 1.11] Ingredient ""Ascorbyl Glucoside"" (position 3 in the master) is missing from the list."
+A06,MISSING_BATCH_NUMBER,"[Rule 1.5] No batch number (""Batch No."") is printed."
+A06,MISSING_EXPIRY,"[Rule 1.7] No expiry or ""Use before"" date is printed."
+A07,SPELLING_ERROR,"[Rule 2.2] Product name misspelled: ""Niacinamde"" should be ""Niacinamide"" (expected ""10% Niacinamide Face Serum"")."
+A07,SPELLING_ERROR,"[Rule 2.2] Ingredient misspelled: ""Niacinamde"" should be ""Niacinamide""."
+A07,SPELLING_ERROR,"[Rule 2.2] Section heading misspelled: ""DIRECTONS"" should be ""DIRECTIONS""."
+A08,NONE,No problems found against the rule sheet and product master.
+A09,NET_QUANTITY_WRONG_UNIT,"[Rule 1.2] Net quantity printed as ""200 g"" but this product is a liquid (ml / l); master says ""200 ml""."
+A10,MISSING_MANUFACTURER_DETAILS,"[Rule 1.8] Manufacturer name and address are not printed. Only a ""Marketed by"" address is printed, which does not replace the manufacturer."
+A10,MISSING_LICENCE_NUMBER,[Rule 1.9] No manufacturing licence number (Mfg. Lic. No.) is printed.
+A10,MISSING_CUSTOMER_CARE,[Rule 1.10] No customer care email or phone number is printed.
+A11,MISSING_TAX_INCLUSIVE_TEXT,"[Rule 1.4] ""Inclusive of all taxes"" is not printed next to the MRP."
+A11,MRP_TEXT_TOO_SMALL,"[Rule 2.1] MRP ""MRP Rs 649.00"" is printed smaller than the ingredient list (about 40% of the ingredient text size)."
+A12,NONE,No problems found against the rule sheet and product master.

@@ -1,0 +1,269 @@
+[
+  {
+    "artwork": "A01",
+    "product": "P1",
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    "findings": []
+  },
+  {
+    "artwork": "A02",
+    "product": "P2",
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "1.3",
+        "ruleTitle": "MRP written as \"MRP Rs X\" and matching the product master",
+        "errorType": "MRP_MISMATCH",
+        "severity": "error",
+        "detail": "MRP printed as Rs 499 but the master says Rs 449.",
+        "evidence": "MRP Rs 499.00"
+      }
+    ]
+  },
+  {
+    "artwork": "A02_v2",
+    "product": "P2",
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    "findings": []
+  },
+  {
+    "artwork": "A03",
+    "product": "P3",
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "1.2",
+        "ruleTitle": "Net quantity (number + correct unit) must match the product master",
+        "errorType": "MISSING_NET_QUANTITY",
+        "severity": "error",
+        "detail": "No net quantity is printed on the front or back panel. Expected \"30 ml\".",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "artwork": "A04",
+    "product": "P7",
+    "summary": {
+      "errors": 2,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "3.2",
+        "ruleTitle": "No medical or therapeutic words",
+        "errorType": "MEDICAL_CLAIM",
+        "severity": "error",
+        "detail": "\"Cures hair fall in 2 weeks\" uses a medical/therapeutic word (cures), which is never allowed.",
+        "evidence": "Cures hair fall in 2 weeks"
+      },
+      {
+        "ruleId": "3.3",
+        "ruleTitle": "No absolute or guarantee words",
+        "errorType": "ABSOLUTE_CLAIM",
+        "severity": "error",
+        "detail": "\"100% guaranteed results\" uses an absolute/guarantee word (100%, guaranteed), which is never allowed.",
+        "evidence": "100% guaranteed results"
+      }
+    ]
+  },
+  {
+    "artwork": "A05",
+    "product": "P8",
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "1.11",
+        "ruleTitle": "Full ingredient list, same ingredients in the same order as the master",
+        "errorType": "INGREDIENT_MISSING",
+        "severity": "error",
+        "detail": "Ingredient \"Ascorbyl Glucoside\" (position 3 in the master) is missing from the list.",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "artwork": "A06",
+    "product": "P4",
+    "summary": {
+      "errors": 2,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "1.5",
+        "ruleTitle": "Batch number labelled \"Batch No.\"",
+        "errorType": "MISSING_BATCH_NUMBER",
+        "severity": "error",
+        "detail": "No batch number (\"Batch No.\") is printed.",
+        "evidence": null
+      },
+      {
+        "ruleId": "1.7",
+        "ruleTitle": "Expiry: \"Use before\" or \"Expiry\" with month and year",
+        "errorType": "MISSING_EXPIRY",
+        "severity": "error",
+        "detail": "No expiry or \"Use before\" date is printed.",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "artwork": "A07",
+    "product": "P3",
+    "summary": {
+      "errors": 3,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "2.2",
+        "ruleTitle": "Correct spelling of product name, ingredients and section headings",
+        "errorType": "SPELLING_ERROR",
+        "severity": "error",
+        "detail": "Product name misspelled: \"Niacinamde\" should be \"Niacinamide\" (expected \"10% Niacinamide Face Serum\").",
+        "evidence": "10% Niacinamde Face Serum"
+      },
+      {
+        "ruleId": "2.2",
+        "ruleTitle": "Correct spelling of product name, ingredients and section headings",
+        "errorType": "SPELLING_ERROR",
+        "severity": "error",
+        "detail": "Ingredient misspelled: \"Niacinamde\" should be \"Niacinamide\".",
+        "evidence": "Niacinamde"
+      },
+      {
+        "ruleId": "2.2",
+        "ruleTitle": "Correct spelling of product name, ingredients and section headings",
+        "errorType": "SPELLING_ERROR",
+        "severity": "error",
+        "detail": "Section heading misspelled: \"DIRECTONS\" should be \"DIRECTIONS\".",
+        "evidence": "DIRECTONS"
+      }
+    ]
+  },
+  {
+    "artwork": "A08",
+    "product": "P6",
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    "findings": []
+  },
+  {
+    "artwork": "A09",
+    "product": "P2",
+    "summary": {
+      "errors": 1,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "1.2",
+        "ruleTitle": "Net quantity (number + correct unit) must match the product master",
+        "errorType": "NET_QUANTITY_WRONG_UNIT",
+        "severity": "error",
+        "detail": "Net quantity printed as \"200 g\" but this product is a liquid (ml / l); master says \"200 ml\".",
+        "evidence": "200 g"
+      }
+    ]
+  },
+  {
+    "artwork": "A10",
+    "product": "P5",
+    "summary": {
+      "errors": 3,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "1.8",
+        "ruleTitle": "Manufacturer name and full address including PIN code",
+        "errorType": "MISSING_MANUFACTURER_DETAILS",
+        "severity": "error",
+        "detail": "Manufacturer name and address are not printed. Only a \"Marketed by\" address is printed, which does not replace the manufacturer.",
+        "evidence": null
+      },
+      {
+        "ruleId": "1.9",
+        "ruleTitle": "Manufacturing licence number",
+        "errorType": "MISSING_LICENCE_NUMBER",
+        "severity": "error",
+        "detail": "No manufacturing licence number (Mfg. Lic. No.) is printed.",
+        "evidence": null
+      },
+      {
+        "ruleId": "1.10",
+        "ruleTitle": "Customer care details (email or phone, preferably both)",
+        "errorType": "MISSING_CUSTOMER_CARE",
+        "severity": "error",
+        "detail": "No customer care email or phone number is printed.",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "artwork": "A11",
+    "product": "P1",
+    "summary": {
+      "errors": 2,
+      "warnings": 0,
+      "result": "FAIL"
+    },
+    "findings": [
+      {
+        "ruleId": "1.4",
+        "ruleTitle": "\"Inclusive of all taxes\" next to the MRP",
+        "errorType": "MISSING_TAX_INCLUSIVE_TEXT",
+        "severity": "error",
+        "detail": "\"Inclusive of all taxes\" is not printed next to the MRP.",
+        "evidence": null
+      },
+      {
+        "ruleId": "2.1",
+        "ruleTitle": "MRP and net quantity at least as large as the ingredient list text",
+        "errorType": "MRP_TEXT_TOO_SMALL",
+        "severity": "error",
+        "detail": "MRP \"MRP Rs 649.00\" is printed smaller than the ingredient list (about 40% of the ingredient text size).",
+        "evidence": "MRP Rs 649.00"
+      }
+    ]
+  },
+  {
+    "artwork": "A12",
+    "product": "P8",
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "result": "PASS"
+    },
+    "findings": []
+  }
+]
