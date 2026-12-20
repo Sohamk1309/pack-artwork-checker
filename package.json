@@ -1,0 +1,15 @@
+{
+  "name": "pack-artwork-checker",
+  "private": true,
+  "description": "Pack artwork compliance checker with a five-step approval workflow",
+  "scripts": {
+    "build": "npm --prefix server ci && npm --prefix client ci --include=dev && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test": "npm --prefix server test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
