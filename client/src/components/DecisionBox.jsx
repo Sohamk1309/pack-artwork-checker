@@ -4,6 +4,15 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { ROLE_LABELS, STEPS } from '../auth.jsx';
 
+// How to name whoever holds each step in a sentence: "Waiting on the brand manager".
+const WHO = {
+  design_lead: 'the design lead',
+  brand_manager: 'the brand manager',
+  regulatory: 'regulatory',
+  quality: 'quality',
+  print_vendor: 'the print vendor',
+};
+
 export default function DecisionBox({ version, user, onDone }) {
   const [comment, setComment] = useState('');
   const [busy, setBusy] = useState('');
@@ -29,7 +38,7 @@ export default function DecisionBox({ version, user, onDone }) {
     const mine = STEPS.indexOf(user.role);
     return (
       <p className="decision-note">
-        Waiting on the {ROLE_LABELS[stepRole].toLowerCase()} (step {w.currentStep + 1}).
+        Waiting on {WHO[stepRole]} (step {w.currentStep + 1} of 5).
         {mine >= 0 ? ` You sign off at step ${mine + 1}.` : ' Designers upload; they don’t sign off.'}
       </p>
     );
