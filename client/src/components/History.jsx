@@ -17,6 +17,7 @@ export function describe(e) {
     case 'VERSION_SUPERSEDED': return `v${d.version} replaced by v${d.replacedBy}`;
     case 'READY_VERSION_REPLACED': return `v${d.version} replaced by v${d.replacedBy} as the print version`;
     case 'DECISION_BLOCKED': return `v${d.version}: tried to ${d.attempted}; refused (${BLOCK_REASONS[d.reason] ?? d.reason})`;
+    case 'CHECK_RERUN_REQUESTED': return `v${d.version}`;
     case 'ARTWORK_CREATED': return `${d.code}${d.product ? ` for ${d.product}` : ''}`;
     default: return '';
   }

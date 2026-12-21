@@ -92,7 +92,7 @@ await approve(u.lead, rv.versionId, 'Approved for brand review.');
 await approve(u.brand, rv.versionId, 'Good to go from brand.');
 
 // 5. Rosemary Anti Hair Fall Shampoo: banned claims, just uploaded, waiting on the design lead
-await upload(u.designer, 'A04_Rosemary_Anti_Hair_Fall_Shampoo.png', 'P7', 'Rosemary Anti Hair Fall Shampoo 250 ml', 'Added two new claims on the front');
+await upload(u.designer, 'A04_Rosemary_Anti_Hair_Fall_Shampoo.png', 'P7', 'Rosemary Anti Hair Fall Shampoo 200 ml bottle', 'Added two new claims on the front');
 
 // 6. Vitamin C Day Cream: uploaded BY a design lead, so the other design lead must approve it
 await upload(u.lead, 'A12_Vitamin_C_Day_Cream.png', 'P8', 'Vitamin C Day Cream 50 g jar', 'Uploaded by Leo (design lead): Lata needs to approve step 1');

@@ -123,6 +123,7 @@ I used Claude to help write the code and Gemini inside the product. Most of thes
    - The default port 5000 is taken by macOS AirPlay, so the e2e test was talking to AirPlay and got an empty 403. Moved to 5050, and the test now checks `/api/health` first.
    - A debugging script used a Mongoose model without registering it.
    - An operator-precedence bug in one e2e assertion made it pass for the wrong reason.
+   - **Found while testing the live site:** the app signed people out whenever the "who am I" request failed for any reason, including a cancelled request or the server still waking up on Render. A reviewer arriving at a sleeping server would have been thrown back to the login page. Now only a real 401 signs you out; anything else shows "Can't reach the server" with a retry, and the session is kept.
 
 ---
 
